@@ -1,6 +1,9 @@
 const loadContent = async (page) => {
   try {
-    const response = await fetch(`posts/${page}.html`);
+    // Revalidate with the server on every load so post edits show up straight
+    // away instead of after GitHub Pages' 10-minute cache expires. Unchanged
+    // posts come back as a cheap 304.
+    const response = await fetch(`posts/${page}.html`, { cache: "no-cache" });
     const text = await response.text();
 
     // Post pages are standalone documents so crawlers can read their metadata;
